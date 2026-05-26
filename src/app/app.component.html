@@ -1,0 +1,96 @@
+<main class="app-shell">
+  <header class="site-header" aria-label="Application header">
+    <section class="header-top">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>Sticky Layout</h1>
+      </div>
+      <nav class="top-actions" aria-label="Primary actions">
+        <button type="button">Share</button>
+        <button type="button" class="primary">Publish</button>
+      </nav>
+    </section>
+
+    <section class="header-cover" aria-label="Cover section">
+      <div>
+        <p class="eyebrow">Scroll behavior preview</p>
+        <h2>Coordinated sticky header with independent side panes</h2>
+      </div>
+      <p>
+        The cover section is part of the page flow and scrolls away. The top and bottom bars stay pinned as one header system.
+      </p>
+    </section>
+
+    <section class="header-bottom" aria-label="Secondary navigation">
+      <a href="#overview">Overview</a>
+      <a href="#content">Content</a>
+      <a href="#comments">Comments</a>
+      <a href="#activity">Activity</a>
+    </section>
+  </header>
+
+  <section class="content-card" aria-label="Document workspace">
+    <aside class="left-column" aria-label="Page navigation">
+      <header class="column-header">
+        <p class="eyebrow">Pages</p>
+        <h2>Navigation</h2>
+      </header>
+      <nav class="page-list" aria-label="Pages">
+        @for (page of pages; track page.title) {
+          <a href="#">
+            <span>{{ page.title }}</span>
+            <small>{{ page.status }}</small>
+          </a>
+        }
+      </nav>
+    </aside>
+
+    <article class="center-column" id="content">
+      <header class="content-header">
+        <p class="eyebrow">Current page</p>
+        <h2>Layout implementation notes</h2>
+      </header>
+      <div class="content-body">
+        @for (section of sections; track section.heading) {
+          <section>
+            <h3>{{ section.heading }}</h3>
+            <p>{{ section.body }}</p>
+            <p>
+              Sticky positioning is intentionally scoped to headers while list-heavy regions use narrow overflow containers.
+              This keeps the center reading flow free from unnecessary nested scrolling.
+            </p>
+          </section>
+        }
+      </div>
+    </article>
+
+    <aside
+      #commentSidebar
+      class="right-column"
+      id="comments"
+      aria-label="Comments"
+      [style.--sidebar-visible-height]="sidebarVisibleHeight + 'px'"
+    >
+      <header class="column-header">
+        <p class="eyebrow">Discussion</p>
+        <h2>Comments</h2>
+      </header>
+      <div class="comment-list" aria-label="Comment list">
+        @for (comment of comments; track comment.author + comment.time) {
+          <article class="comment">
+            <div>
+              <strong>{{ comment.author }}</strong>
+              <small>{{ comment.time }}</small>
+            </div>
+            <p>{{ comment.body }}</p>
+          </article>
+        }
+      </div>
+      <form class="comment-input">
+        <label for="comment">Add comment</label>
+        <input id="comment" type="text" placeholder="Write a note">
+        <button type="button">Send</button>
+      </form>
+    </aside>
+  </section>
+</main>
